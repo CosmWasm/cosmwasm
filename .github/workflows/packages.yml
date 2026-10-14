@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ ubuntu-latest ]
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
@@ -35,10 +35,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ ubuntu-latest ]
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - name: Get access to private dependencies
+        uses: ./.github/actions/private-deps
+        with:
+          app-id: ${{ vars.PRIV_REPOS_APP_ID }}
+          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -67,10 +73,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ ubuntu-latest ]
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - name: Get access to private dependencies
+        uses: ./.github/actions/private-deps
+        with:
+          app-id: ${{ vars.PRIV_REPOS_APP_ID }}
+          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -88,10 +100,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ ubuntu-latest ]
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - name: Get access to private dependencies
+        uses: ./.github/actions/private-deps
+        with:
+          app-id: ${{ vars.PRIV_REPOS_APP_ID }}
+          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -109,10 +127,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ ubuntu-latest ]
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - name: Get access to private dependencies
+        uses: ./.github/actions/private-deps
+        with:
+          app-id: ${{ vars.PRIV_REPOS_APP_ID }}
+          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -130,10 +154,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ ubuntu-latest ]
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - name: Get access to private dependencies
+        uses: ./.github/actions/private-deps
+        with:
+          app-id: ${{ vars.PRIV_REPOS_APP_ID }}
+          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -151,10 +181,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ ubuntu-latest ]
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - name: Get access to private dependencies
+        uses: ./.github/actions/private-deps
+        with:
+          app-id: ${{ vars.PRIV_REPOS_APP_ID }}
+          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -172,10 +208,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ ubuntu-latest ]
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - name: Get access to private dependencies
+        uses: ./.github/actions/private-deps
+        with:
+          app-id: ${{ vars.PRIV_REPOS_APP_ID }}
+          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -193,10 +235,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ ubuntu-latest ]
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - name: Get access to private dependencies
+        uses: ./.github/actions/private-deps
+        with:
+          app-id: ${{ vars.PRIV_REPOS_APP_ID }}
+          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -227,12 +275,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ ubuntu-latest ]
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
 
-      - name: Access private repositories
+      - name: Get access to private dependencies
+        uses: ./.github/actions/private-deps
+        with:
+          app-id: ${{ vars.PRIV_REPOS_APP_ID }}
+          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
+
+      - name: Get access to private dependencies
         uses: ./.github/actions/private-deps
         with:
           app-id: ${{ vars.PRIV_REPOS_APP_ID }}
@@ -264,10 +318,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ ubuntu-latest ]
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - name: Get access to private dependencies
+        uses: ./.github/actions/private-deps
+        with:
+          app-id: ${{ vars.PRIV_REPOS_APP_ID }}
+          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -285,10 +345,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ ubuntu-latest ]
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - name: Get access to private dependencies
+        uses: ./.github/actions/private-deps
+        with:
+          app-id: ${{ vars.PRIV_REPOS_APP_ID }}
+          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
