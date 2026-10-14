@@ -27,12 +27,6 @@ runs:
 
     - name: Rewrite CosmWasm URLs to authenticated ones
       shell: bash
-      env:
-        TOKEN: ${{ steps.app-token.outputs.token }}
       run: |
-        if [[ -z "$TOKEN" ]]; then
-          echo "ERROR: no access token was created." >&2
-          exit 1
-        fi
         git config --global url."https://x-access-token:${{ steps.app-token.outputs.token }}@github.com/CosmWasm/".insteadOf "https://github.com/CosmWasm/"
         echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"

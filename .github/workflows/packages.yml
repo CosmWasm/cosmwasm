@@ -40,7 +40,8 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
-      - name: Get access to private dependencies
+      - &private-dependencies
+        name: Get access to private dependencies
         uses: ./.github/actions/private-deps
         with:
           client-id: ${{ vars.PRIV_REPOS_APP_ID }}
@@ -78,11 +79,7 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
-      - name: Get access to private dependencies
-        uses: ./.github/actions/private-deps
-        with:
-          client-id: ${{ vars.PRIV_REPOS_APP_ID }}
-          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
+      - *private-dependencies
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -105,11 +102,7 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
-      - name: Get access to private dependencies
-        uses: ./.github/actions/private-deps
-        with:
-          client-id: ${{ vars.PRIV_REPOS_APP_ID }}
-          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
+      - *private-dependencies
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -132,11 +125,7 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
-      - name: Get access to private dependencies
-        uses: ./.github/actions/private-deps
-        with:
-          client-id: ${{ vars.PRIV_REPOS_APP_ID }}
-          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
+      - *private-dependencies
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -159,11 +148,7 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
-      - name: Get access to private dependencies
-        uses: ./.github/actions/private-deps
-        with:
-          client-id: ${{ vars.PRIV_REPOS_APP_ID }}
-          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
+      - *private-dependencies
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -186,11 +171,7 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
-      - name: Get access to private dependencies
-        uses: ./.github/actions/private-deps
-        with:
-          client-id: ${{ vars.PRIV_REPOS_APP_ID }}
-          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
+      - *private-dependencies
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -213,11 +194,7 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
-      - name: Get access to private dependencies
-        uses: ./.github/actions/private-deps
-        with:
-          client-id: ${{ vars.PRIV_REPOS_APP_ID }}
-          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
+      - *private-dependencies
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -240,11 +217,7 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
-      - name: Get access to private dependencies
-        uses: ./.github/actions/private-deps
-        with:
-          client-id: ${{ vars.PRIV_REPOS_APP_ID }}
-          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
+      - *private-dependencies
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -280,11 +253,7 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
-      - name: Get access to private dependencies
-        uses: ./.github/actions/private-deps
-        with:
-          client-id: ${{ vars.PRIV_REPOS_APP_ID }}
-          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
+      - *private-dependencies
 
       - name: Get access to private dependencies
         uses: ./.github/actions/private-deps
@@ -323,11 +292,7 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
-      - name: Get access to private dependencies
-        uses: ./.github/actions/private-deps
-        with:
-          client-id: ${{ vars.PRIV_REPOS_APP_ID }}
-          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
+      - *private-dependencies
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -350,11 +315,7 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
-      - name: Get access to private dependencies
-        uses: ./.github/actions/private-deps
-        with:
-          client-id: ${{ vars.PRIV_REPOS_APP_ID }}
-          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
+      - *private-dependencies
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
