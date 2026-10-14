@@ -257,12 +257,6 @@ jobs:
 
       - *private-dependencies
 
-      - name: Get access to private dependencies
-        uses: ./.github/actions/private-deps
-        with:
-          client-id: ${{ vars.PRIV_REPOS_APP_ID }}
-          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
-
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
