@@ -515,15 +515,11 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-core"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c3dea9ae63d472e351b5bc7a7864c605fcd19bb09e0bab418f331bdaedcbf1d"
+version = "3.0.12-rc.0"
 
 [[package]]
 name = "cosmwasm-crypto"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a77428473c8a9347c1f1cfc15639cf90f7d3db2b4daf7765de5d5bf435d0e2b1"
+version = "3.0.12-rc.0"
 dependencies = [
  "ark-bls12-381",
  "ark-ec",
@@ -546,9 +542,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-derive"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fa91dd296c2351997ce93aa2b60ffc67fed7b6c282c706a279615ec3a44d8be5"
+version = "3.0.12-rc.0"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -557,9 +551,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "53568e358f217126bea27fb265d86481f8d5a9e2019da2b0259c039eda4b6f4e"
+version = "3.0.12-rc.0"
 dependencies = [
  "cosmwasm-schema-derive",
  "cw-schema",
@@ -571,9 +563,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema-derive"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dbd49bb4e7ffd813ad5cafcfa0d6fe2cc394385004a3fb68fe223627a3c28e66"
+version = "3.0.12-rc.0"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -582,9 +572,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-std"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3914c2d7b8432e0f5fc9a4129d97ab3a0de3b0e15fa82ac6f8acfe0998d0310c"
+version = "3.0.12-rc.0"
 dependencies = [
  "base64",
  "bech32",
@@ -607,9 +595,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-vm"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "923713fd435bc64f61000e4d85ec9e43ff12d2119a555ced76a3c385300d9a18"
+version = "3.0.12-rc.0"
 dependencies = [
  "bech32",
  "blake2",
@@ -636,9 +622,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-vm-derive"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9a5b71f66320bde033e26052bf83d83d9716b9cc33b3955d6afd9c0adb3c5b4e"
+version = "3.0.12-rc.0"
 dependencies = [
  "blake2",
  "proc-macro2",
@@ -794,9 +778,7 @@ dependencies = [
 
 [[package]]
 name = "cw-schema"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "183aaa1ab6f603ae08b2a2ebdaa830108cc7ba693dfd005e90c033d0ab704156"
+version = "3.0.12-rc.0"
 dependencies = [
  "cw-schema-derive",
  "indexmap",
@@ -809,9 +791,7 @@ dependencies = [
 
 [[package]]
 name = "cw-schema-derive"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9e84acb8cfea5e96523dc3a5e8223affd6e5245f89477fd4a6ba82f0ef970479"
+version = "3.0.12-rc.0"
 dependencies = [
  "heck",
  "itertools 0.13.0",
@@ -3198,8 +3178,7 @@ dependencies = [
 [[package]]
 name = "wasmer"
 version = "7.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ddfde3972691f1082774c71c42e21add1d1838cb6482a6921a0ba8a993e0046a"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#9feace5d059316a5f9aaf7aa9e00353a207cde8e"
 dependencies = [
  "bindgen",
  "bytes",
@@ -3232,8 +3211,7 @@ dependencies = [
 [[package]]
 name = "wasmer-compiler"
 version = "7.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2a657969bd92c09676e72916b6fed181ebb239f441266458edff37c5e13eb1f8"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#9feace5d059316a5f9aaf7aa9e00353a207cde8e"
 dependencies = [
  "addr2line 0.27.1",
  "backtrace",
@@ -3273,8 +3251,7 @@ dependencies = [
 [[package]]
 name = "wasmer-compiler-singlepass"
 version = "7.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ece6505e2270f1083d4e677a7cf36d11870f682c3b05fd0a4687094ef85fdd5b"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#9feace5d059316a5f9aaf7aa9e00353a207cde8e"
 dependencies = [
  "byteorder",
  "dynasm",
@@ -3295,8 +3272,7 @@ dependencies = [
 [[package]]
 name = "wasmer-derive"
 version = "7.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e65a98d988cf249317ec2af01526e04aafafc32503e23525e9d5fbe1c498d2db"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#9feace5d059316a5f9aaf7aa9e00353a207cde8e"
 dependencies = [
  "proc-macro-error2",
  "proc-macro2",
@@ -3307,8 +3283,7 @@ dependencies = [
 [[package]]
 name = "wasmer-middlewares"
 version = "7.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b2a523d1c9042378b86abb8a816c894412ce1feef12b9bb10643c0ab2ba7a2f"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#9feace5d059316a5f9aaf7aa9e00353a207cde8e"
 dependencies = [
  "wasmer",
  "wasmer-types",
@@ -3318,8 +3293,7 @@ dependencies = [
 [[package]]
 name = "wasmer-types"
 version = "7.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e1a2572e35ea0fe9ac0d3c289b83ee457220e2b1a0b0d9e74a8dfef240064223"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#9feace5d059316a5f9aaf7aa9e00353a207cde8e"
 dependencies = [
  "bytecheck",
  "crc32fast",
@@ -3340,8 +3314,7 @@ dependencies = [
 [[package]]
 name = "wasmer-vm"
 version = "7.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3b60bc87e4993702174a81a6dd4503d915331b1d50caf868fd0998f61f34afa5"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#9feace5d059316a5f9aaf7aa9e00353a207cde8e"
 dependencies = [
  "backtrace",
  "bytesize",
