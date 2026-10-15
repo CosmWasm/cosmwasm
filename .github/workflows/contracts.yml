@@ -44,6 +44,13 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
+      - &private-dependencies
+        name: Access private dependencies
+        uses: ./.github/actions/private-deps
+        with:
+          client-id: ${{ vars.PRIV_REPOS_APP_ID }}
+          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
+
       - name: Install Rust for compiling contracts
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -104,6 +111,8 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
+      - *private-dependencies
+
       - name: Install Rust for compiling contracts
         uses: dtolnay/rust-toolchain@nightly
         with:
@@ -159,6 +168,8 @@ jobs:
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - *private-dependencies
 
       - name: Install Rust for compiling cosmwasm-check
         uses: dtolnay/rust-toolchain@stable
