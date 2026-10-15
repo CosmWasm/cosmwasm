@@ -21,6 +21,13 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
+      - &private-dependencies
+        name: Access private dependencies
+        uses: ./.github/actions/private-deps
+        with:
+          client-id: ${{ vars.PRIV_REPOS_APP_ID }}
+          private-key: ${{ secrets.PRIV_REPOS_APP_PRIVATE_KEY }}
+
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -39,6 +46,8 @@ jobs:
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - *private-dependencies
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -72,6 +81,8 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
+      - *private-dependencies
+
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -92,6 +103,8 @@ jobs:
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - *private-dependencies
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -114,6 +127,8 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
+      - *private-dependencies
+
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -135,6 +150,8 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
+      - *private-dependencies
+
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -155,6 +172,8 @@ jobs:
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - *private-dependencies
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -190,6 +209,8 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
+      - *private-dependencies
+
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -221,6 +242,8 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v6
 
+      - *private-dependencies
+
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -241,6 +264,8 @@ jobs:
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
+
+      - *private-dependencies
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable

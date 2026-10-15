@@ -1,0 +1,32 @@
+name: cosmwasm-private-deps
+description: Configure access to CosmWasm private repositories
+
+inputs:
+  client-id:
+    description: GitHub application ID
+    required: true
+  private-key:
+    description: GitHub application private key (PEM)
+    required: true
+  repositories:
+    description: Repositories the token may read.
+    required: false
+    default: priv_wasmer_internal
+
+runs:
+  using: composite
+  steps:
+    - name: Create access token
+      uses: actions/create-github-app-token@v3
+      id: app-token
+      with:
+        client-id: ${{ inputs.client-id }}
+        private-key: ${{ inputs.private-key }}
+        owner: CosmWasm
+        repositories: ${{ inputs.repositories }}
+
+    - name: Rewrite CosmWasm URLs to authenticated ones
+      shell: bash
+      run: |
+        git config --global url."https://x-access-token:${{ steps.app-token.outputs.token }}@github.com/CosmWasm/".insteadOf "https://github.com/CosmWasm/"
+        echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"
