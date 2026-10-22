@@ -513,11 +513,11 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-core"
-version = "2.3.7-rc.0"
+version = "2.3.7-rc.1"
 
 [[package]]
 name = "cosmwasm-crypto"
-version = "2.3.7-rc.0"
+version = "2.3.7-rc.1"
 dependencies = [
  "ark-bls12-381",
  "ark-ec",
@@ -539,7 +539,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-derive"
-version = "2.3.7-rc.0"
+version = "2.3.7-rc.1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -548,7 +548,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema"
-version = "2.3.7-rc.0"
+version = "2.3.7-rc.1"
 dependencies = [
  "cosmwasm-schema-derive",
  "schemars",
@@ -559,7 +559,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema-derive"
-version = "2.3.7-rc.0"
+version = "2.3.7-rc.1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -568,7 +568,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-std"
-version = "2.3.7-rc.0"
+version = "2.3.7-rc.1"
 dependencies = [
  "base64",
  "bech32",
@@ -590,7 +590,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-vm"
-version = "2.3.7-rc.0"
+version = "2.3.7-rc.1"
 dependencies = [
  "bech32",
  "blake2",
@@ -618,7 +618,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-vm-derive"
-version = "2.3.7-rc.0"
+version = "2.3.7-rc.1"
 dependencies = [
  "blake2",
  "proc-macro2",
@@ -3077,7 +3077,7 @@ dependencies = [
 [[package]]
 name = "wasmer"
 version = "7.5.0"
-source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#9feace5d059316a5f9aaf7aa9e00353a207cde8e"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#2dd692110d455bd63b1cfced2039b1145bcecf14"
 dependencies = [
  "bindgen",
  "bytes",
@@ -3110,7 +3110,7 @@ dependencies = [
 [[package]]
 name = "wasmer-compiler"
 version = "7.5.0"
-source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#9feace5d059316a5f9aaf7aa9e00353a207cde8e"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#2dd692110d455bd63b1cfced2039b1145bcecf14"
 dependencies = [
  "addr2line 0.27.1",
  "backtrace",
@@ -3150,7 +3150,7 @@ dependencies = [
 [[package]]
 name = "wasmer-compiler-singlepass"
 version = "7.5.0"
-source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#9feace5d059316a5f9aaf7aa9e00353a207cde8e"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#2dd692110d455bd63b1cfced2039b1145bcecf14"
 dependencies = [
  "byteorder",
  "dynasm",
@@ -3171,7 +3171,7 @@ dependencies = [
 [[package]]
 name = "wasmer-derive"
 version = "7.5.0"
-source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#9feace5d059316a5f9aaf7aa9e00353a207cde8e"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#2dd692110d455bd63b1cfced2039b1145bcecf14"
 dependencies = [
  "proc-macro-error2",
  "proc-macro2",
@@ -3182,7 +3182,7 @@ dependencies = [
 [[package]]
 name = "wasmer-middlewares"
 version = "7.5.0"
-source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#9feace5d059316a5f9aaf7aa9e00353a207cde8e"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#2dd692110d455bd63b1cfced2039b1145bcecf14"
 dependencies = [
  "wasmer",
  "wasmer-types",
@@ -3192,7 +3192,7 @@ dependencies = [
 [[package]]
 name = "wasmer-types"
 version = "7.5.0"
-source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#9feace5d059316a5f9aaf7aa9e00353a207cde8e"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#2dd692110d455bd63b1cfced2039b1145bcecf14"
 dependencies = [
  "bytecheck",
  "crc32fast",
@@ -3213,7 +3213,7 @@ dependencies = [
 [[package]]
 name = "wasmer-vm"
 version = "7.5.0"
-source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#9feace5d059316a5f9aaf7aa9e00353a207cde8e"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#2dd692110d455bd63b1cfced2039b1145bcecf14"
 dependencies = [
  "backtrace",
  "bytesize",
