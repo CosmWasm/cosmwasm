@@ -242,11 +242,11 @@ checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
 
 [[package]]
 name = "cosmwasm-core"
-version = "2.2.12-rc.1"
+version = "2.2.12-rc.2"
 
 [[package]]
 name = "cosmwasm-crypto"
-version = "2.2.12-rc.1"
+version = "2.2.12-rc.2"
 dependencies = [
  "ark-bls12-381",
  "ark-ec",
@@ -268,7 +268,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-derive"
-version = "2.2.12-rc.1"
+version = "2.2.12-rc.2"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -277,7 +277,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema"
-version = "2.2.12-rc.1"
+version = "2.2.12-rc.2"
 dependencies = [
  "cosmwasm-schema-derive",
  "schemars",
@@ -288,7 +288,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema-derive"
-version = "2.2.12-rc.1"
+version = "2.2.12-rc.2"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -297,7 +297,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-std"
-version = "2.2.12-rc.1"
+version = "2.2.12-rc.2"
 dependencies = [
  "base64",
  "bech32",
