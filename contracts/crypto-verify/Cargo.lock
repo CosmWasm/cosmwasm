@@ -226,11 +226,11 @@ checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
 
 [[package]]
 name = "cosmwasm-core"
-version = "3.0.12-rc.1"
+version = "3.0.12-rc.2"
 
 [[package]]
 name = "cosmwasm-crypto"
-version = "3.0.12-rc.1"
+version = "3.0.12-rc.2"
 dependencies = [
  "ark-bls12-381",
  "ark-ec",
@@ -253,7 +253,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-derive"
-version = "3.0.12-rc.1"
+version = "3.0.12-rc.2"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -262,7 +262,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema"
-version = "3.0.12-rc.1"
+version = "3.0.12-rc.2"
 dependencies = [
  "cosmwasm-schema-derive",
  "cw-schema",
@@ -274,7 +274,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema-derive"
-version = "3.0.12-rc.1"
+version = "3.0.12-rc.2"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -283,7 +283,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-std"
-version = "3.0.12-rc.1"
+version = "3.0.12-rc.2"
 dependencies = [
  "base64",
  "bech32",
@@ -406,7 +406,7 @@ dependencies = [
 
 [[package]]
 name = "cw-schema"
-version = "3.0.12-rc.1"
+version = "3.0.12-rc.2"
 dependencies = [
  "cw-schema-derive",
  "indexmap",
@@ -419,7 +419,7 @@ dependencies = [
 
 [[package]]
 name = "cw-schema-derive"
-version = "3.0.12-rc.1"
+version = "3.0.12-rc.2"
 dependencies = [
  "heck",
  "itertools",
