@@ -642,7 +642,7 @@ checksum = "9899c6499b006d10e5dc64052e642d365f239ba00339615e2714c50c6aa86389"
 
 [[package]]
 name = "cosmwasm-core"
-version = "3.0.12-rc.3"
+version = "3.0.12-rc.4"
 
 [[package]]
 name = "cosmwasm-crypto"
@@ -670,13 +670,13 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-crypto"
-version = "3.0.12-rc.3"
+version = "3.0.12-rc.4"
 dependencies = [
  "ark-bls12-381 0.5.0",
  "ark-ec 0.5.0",
  "ark-ff 0.5.0",
  "ark-serialize 0.5.0",
- "cosmwasm-core 3.0.12-rc.3",
+ "cosmwasm-core 3.0.12-rc.4",
  "curve25519-dalek",
  "digest 0.10.7",
  "ecdsa",
@@ -704,7 +704,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-derive"
-version = "3.0.12-rc.3"
+version = "3.0.12-rc.4"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -726,9 +726,9 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema"
-version = "3.0.12-rc.3"
+version = "3.0.12-rc.4"
 dependencies = [
- "cosmwasm-schema-derive 3.0.12-rc.3",
+ "cosmwasm-schema-derive 3.0.12-rc.4",
  "cw-schema",
  "schemars 0.8.22",
  "serde",
@@ -749,7 +749,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema-derive"
-version = "3.0.12-rc.3"
+version = "3.0.12-rc.4"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -782,14 +782,14 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-std"
-version = "3.0.12-rc.3"
+version = "3.0.12-rc.4"
 dependencies = [
  "base64",
  "bech32",
  "bnum",
- "cosmwasm-core 3.0.12-rc.3",
- "cosmwasm-crypto 3.0.12-rc.3",
- "cosmwasm-derive 3.0.12-rc.3",
+ "cosmwasm-core 3.0.12-rc.4",
+ "cosmwasm-crypto 3.0.12-rc.4",
+ "cosmwasm-derive 3.0.12-rc.4",
  "cw-schema",
  "derive_more 2.1.1",
  "hex",
@@ -805,15 +805,15 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-vm"
-version = "3.0.12-rc.3"
+version = "3.0.12-rc.4"
 dependencies = [
  "bech32",
  "blake2",
  "bytes",
  "clru",
- "cosmwasm-core 3.0.12-rc.3",
- "cosmwasm-crypto 3.0.12-rc.3",
- "cosmwasm-std 3.0.12-rc.3",
+ "cosmwasm-core 3.0.12-rc.4",
+ "cosmwasm-crypto 3.0.12-rc.4",
+ "cosmwasm-std 3.0.12-rc.4",
  "cosmwasm-vm-derive",
  "crc32fast",
  "derive_more 1.0.0-beta.6",
@@ -832,7 +832,7 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-vm-derive"
-version = "3.0.12-rc.3"
+version = "3.0.12-rc.4"
 dependencies = [
  "blake2",
  "proc-macro2",
@@ -988,7 +988,7 @@ dependencies = [
 
 [[package]]
 name = "cw-schema"
-version = "3.0.12-rc.3"
+version = "3.0.12-rc.4"
 dependencies = [
  "cw-schema-derive",
  "indexmap",
@@ -1001,7 +1001,7 @@ dependencies = [
 
 [[package]]
 name = "cw-schema-derive"
-version = "3.0.12-rc.3"
+version = "3.0.12-rc.4"
 dependencies = [
  "heck",
  "itertools 0.13.0",
@@ -1650,8 +1650,8 @@ dependencies = [
 name = "inner-contract"
 version = "0.0.0"
 dependencies = [
- "cosmwasm-schema 3.0.12-rc.3",
- "cosmwasm-std 3.0.12-rc.3",
+ "cosmwasm-schema 3.0.12-rc.4",
+ "cosmwasm-std 3.0.12-rc.4",
  "schemars 0.8.22",
  "serde",
  "thiserror 1.0.69",
@@ -1661,8 +1661,8 @@ dependencies = [
 name = "integration-nested-contracts"
 version = "0.0.0"
 dependencies = [
- "cosmwasm-schema 3.0.12-rc.3",
- "cosmwasm-std 3.0.12-rc.3",
+ "cosmwasm-schema 3.0.12-rc.4",
+ "cosmwasm-std 3.0.12-rc.4",
  "cosmwasm-vm",
  "cw-storage-plus",
  "cw2",
@@ -3435,7 +3435,7 @@ dependencies = [
 [[package]]
 name = "wasmer"
 version = "7.5.0"
-source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#82f47318327e7ee25539b73e62f913519da6bdb6"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#5700c2c83c141e6141da17e09e2adcffeb28dcdc"
 dependencies = [
  "bindgen",
  "bytes",
@@ -3468,7 +3468,7 @@ dependencies = [
 [[package]]
 name = "wasmer-compiler"
 version = "7.5.0"
-source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#82f47318327e7ee25539b73e62f913519da6bdb6"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#5700c2c83c141e6141da17e09e2adcffeb28dcdc"
 dependencies = [
  "addr2line 0.27.1",
  "backtrace",
@@ -3508,7 +3508,7 @@ dependencies = [
 [[package]]
 name = "wasmer-compiler-singlepass"
 version = "7.5.0"
-source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#82f47318327e7ee25539b73e62f913519da6bdb6"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#5700c2c83c141e6141da17e09e2adcffeb28dcdc"
 dependencies = [
  "byteorder",
  "dynasm",
@@ -3529,7 +3529,7 @@ dependencies = [
 [[package]]
 name = "wasmer-derive"
 version = "7.5.0"
-source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#82f47318327e7ee25539b73e62f913519da6bdb6"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#5700c2c83c141e6141da17e09e2adcffeb28dcdc"
 dependencies = [
  "proc-macro-error2",
  "proc-macro2",
@@ -3540,7 +3540,7 @@ dependencies = [
 [[package]]
 name = "wasmer-middlewares"
 version = "7.5.0"
-source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#82f47318327e7ee25539b73e62f913519da6bdb6"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#5700c2c83c141e6141da17e09e2adcffeb28dcdc"
 dependencies = [
  "wasmer",
  "wasmer-types",
@@ -3550,7 +3550,7 @@ dependencies = [
 [[package]]
 name = "wasmer-types"
 version = "7.5.0"
-source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#82f47318327e7ee25539b73e62f913519da6bdb6"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#5700c2c83c141e6141da17e09e2adcffeb28dcdc"
 dependencies = [
  "bytecheck",
  "crc32fast",
@@ -3571,7 +3571,7 @@ dependencies = [
 [[package]]
 name = "wasmer-vm"
 version = "7.5.0"
-source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#82f47318327e7ee25539b73e62f913519da6bdb6"
+source = "git+https://github.com/CosmWasm/priv_wasmer_internal?branch=release-7.5#5700c2c83c141e6141da17e09e2adcffeb28dcdc"
 dependencies = [
  "backtrace",
  "bytesize",
