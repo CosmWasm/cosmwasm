@@ -76,7 +76,10 @@ use super::CachedModule;
 /// - **v23**:<br>
 ///   New version because of Wasmer 7.4.2 -> 7.5.0 upgrade.
 ///   Module compatibility between Wasmer versions is not guaranteed.
-const MODULE_SERIALIZATION_VERSION: &str = "v23";
+/// - **v24**:<br>
+///   New version because of Wasmer 7.5.0 -> 7.6.0-rc.1 upgrade.
+///   Module compatibility between Wasmer versions is not guaranteed.
+const MODULE_SERIALIZATION_VERSION: &str = "v24";
 
 /// Function that actually does the heavy lifting of creating the module version discriminator.
 ///
