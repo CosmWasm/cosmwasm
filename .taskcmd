@@ -4,7 +4,7 @@
 
 .vars
   .note Rust toolchain for building packages
-  .RUST_TOOLCHAIN +1.96.0
+  .RUST_TOOLCHAIN +1.99.0
 
 .tasks
 

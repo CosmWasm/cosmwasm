@@ -1039,7 +1039,7 @@ mod tests {
         let hash = Digest::finalize(hasher);
         assert_eq!(
             hex::encode(hash.as_slice()),
-            "95f70fa6451176ab04a9594417a047a1e4d8e2ff809609b8f81099496bee2393"
+            "43a8c93b15af80cf1eed2aec7609d6ed804e7262da9fc94525927e632fbe3bea"
         );
     }
 

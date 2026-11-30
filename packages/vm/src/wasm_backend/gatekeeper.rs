@@ -243,7 +243,7 @@ impl FunctionMiddleware<'_> for FunctionGatekeeper {
             Operator::MemoryAtomicNotify { .. }
             | Operator::MemoryAtomicWait32 { .. }
             | Operator::MemoryAtomicWait64 { .. }
-            | Operator::AtomicFence
+            | Operator::AtomicFence { .. }
             | Operator::I32AtomicLoad { .. }
             | Operator::I64AtomicLoad { .. }
             | Operator::I32AtomicLoad8U { .. }
