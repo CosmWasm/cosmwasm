@@ -22,8 +22,8 @@ overflow-checks = true
 
 [dependencies]
 base64 = "0.22.0"
-cosmwasm-schema = { version = "=2.3.6" }
-cosmwasm-std = { version = "=2.3.6", features = ["cosmwasm_2_1", "iterator"] }
+cosmwasm-schema = { version = "=2.3.7" }
+cosmwasm-std = { version = "=2.3.7", features = ["cosmwasm_2_1", "iterator"] }
 hex = "0.4"
 p256 = { version = "0.13.2", default-features = false, features = ["alloc", "ecdsa"] }
 rlp = "0.5"
@@ -35,6 +35,6 @@ sha3 = "0.10"
 [dev-dependencies]
 hex-literal = "0.4.1"
 
-# [patch.crates-io]
-# cosmwasm-std = { path = "../../packages/std", version = "=2.3.6" }
-# cosmwasm-schema = { path = "../../packages/schema", version = "=2.3.6" }
+[patch.crates-io]
+cosmwasm-std = { path = "../../packages/std", version = "=2.3.7" }
+cosmwasm-schema = { path = "../../packages/schema", version = "=2.3.7" }
