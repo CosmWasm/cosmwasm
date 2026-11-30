@@ -1,0 +1,220 @@
+.note These task definitions require TaskCommander.
+      Install it using .cargo
+      `cargo install task-commander`
+
+.vars
+  .note Rust toolchain for building packages
+  .RUST_TOOLCHAIN +1.96.0
+
+.tasks
+
+  .all
+    .desc Runs all checks
+          Runs all viable checks for cosmwasm repository.
+          Execute this task before pushing any changes.
+          This task takes a significant amount of time to complete.
+    .task clean-all
+    .task build
+    .task test
+    .task clippy
+    .task check-contracts
+    .task update-schemas
+
+  .build                             §
+    .desc Build all crates
+    .cmd cargo {{RUST_TOOLCHAIN}} build --workspace
+
+  .check-contracts
+    .desc Performs checks for all contracts
+    .task install-cosmwasm-check
+    .cmd ./devtools/check-contracts.sh
+
+  .check-contracts-fast
+    .desc Performs checks for all contracts without reinstalling cosmwasm-check tool
+    .cmd ./devtools/check-contracts.sh
+
+  .clean
+    .desc Removes compiled artifacts for crates
+    .cmd cargo clean
+
+  .clean-contracts
+    .desc Removes all compiled artifacts for contracts
+    .cmd ./devtools/clean-contracts.sh
+
+  .clean-all
+    .desc Removes all compiled artifacts (crates and contracts)
+    .task clean
+    .task clean-contracts
+
+  .clippy
+    .desc Runs linter
+    .cmd cargo {{RUST_TOOLCHAIN}} clippy --workspace --all-targets -- -D warnings
+    .cmd cargo {{RUST_TOOLCHAIN}} clippy --workspace --all-features --all-targets -- -D warnings
+
+  .cov
+    .desc Generates code coverage report for all crates in text format
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --workspace --no-cfg-coverage
+
+  .cov-html
+    .desc Generates code coverage report for all crates in HTML format
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --workspace --no-cfg-coverage --html
+
+  .cov-html-open
+    .desc Generates code coverage report for all crates in HTML format
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --workspace --no-cfg-coverage --html --open
+
+  .cov-cosmwasm-check
+    .desc Generates code coverage report for cosmwasm-check in text format
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov -p cosmwasm-check --no-cfg-coverage
+
+  .cov-badge-cosmwasm-check
+    .desc Generates the detailed code coverage badge for cosmwasm-check
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage -p cosmwasm-check --json --summary-only | coverio
+
+  .cov-cosmwasm-core
+    .desc Generates code coverage report for cosmwasm-core in text format
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov -p cosmwasm-core --no-cfg-coverage
+
+  .cov-badge-cosmwasm-core
+    .desc Generates the detailed code coverage badge for cosmwasm-core
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage -p cosmwasm-core --json --summary-only | coverio
+
+  .cov-cosmwasm-crypto
+    .desc Generates code coverage report for cosmwasm-crypto in text format
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov -p cosmwasm-crypto --no-cfg-coverage
+
+  .cov-badge-cosmwasm-crypto
+    .desc Generates the detailed code coverage badge for cosmwasm-crypto
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage -p cosmwasm-crypto --json --summary-only | coverio
+
+  .cov-cosmwasm-derive
+    .desc Generates code coverage report for cosmwasm-derive in text format
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov -p cosmwasm-derive --no-cfg-coverage
+
+  .cov-badge-cosmwasm-derive
+    .desc Generates the detailed code coverage badge for cosmwasm-derive
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage -p cosmwasm-derive --json --summary-only | coverio
+
+  .cov-go-gen
+    .desc Generates code coverage report for go-gen in text format
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov -p go-gen --no-cfg-coverage
+
+  .cov-badge-go-gen
+    .desc Generates the detailed code coverage badge for go-gen
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage -p go-gen --json --summary-only | coverio
+
+  .cov-cosmwasm-schema
+    .desc Generates code coverage report for cosmwasm-schema in text format
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov -p cosmwasm-schema --no-cfg-coverage
+
+  .cov-badge-cosmwasm-schema
+    .desc Generates the detailed code coverage badge for cosmwasm-schema
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage -p cosmwasm-schema --json --summary-only | coverio
+
+  .cov-cosmwasm-schema-derive
+    .desc Generates code coverage report for cosmwasm-schema-derive in text format
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov -p cosmwasm-schema-derive --no-cfg-coverage
+
+  .cov-badge-cosmwasm-schema-derive
+    .desc Generates the detailed code coverage badge for cosmwasm-schema-derive
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage -p cosmwasm-schema-derive --json --summary-only | coverio
+
+  .cov-cosmwasm-std
+    .desc Generates code coverage report for cosmwasm-std in text format
+    .cmd cargo {{RUST_TOOLCHAIN}} clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov -p cosmwasm-std --no-cfg-coverage
+
+  .cov-cosmwasm-std-html
+    .desc Generates code coverage report for cosmwasm-std in HTML format
+    .cmd cargo {{RUST_TOOLCHAIN}} clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov -p cosmwasm-std --no-cfg-coverage --html
+
+  .cov-cosmwasm-std-html-open
+    .desc Generates code coverage report for cosmwasm-std in HTML format and opens in a browser
+    .cmd cargo {{RUST_TOOLCHAIN}} clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov -p cosmwasm-std --no-cfg-coverage --html --open
+
+  .cov-badge-cosmwasm-std
+    .desc Generates the detailed code coverage badge for cosmwasm-std
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage -p cosmwasm-std --json --summary-only | coverio
+
+  .cov-cosmwasm-vm
+    .desc Generates code coverage report for cosmwasm-vm in text format
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov -p cosmwasm-vm --no-cfg-coverage
+
+  .cov-badge-cosmwasm-vm
+    .desc Generates the detailed code coverage badge for cosmwasm-vm
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage -p cosmwasm-vm --json --summary-only | coverio
+
+  .cov-cosmwasm-vm-derive
+    .desc Generates code coverage report for cosmwasm-vm-derive in text format
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov -p cosmwasm-vm-derive --no-cfg-coverage
+
+  .cov-badge-cosmwasm-vm-derive
+    .desc Generates the detailed code coverage badge for cosmwasm-vm-derive
+    .cmd cargo llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage -p cosmwasm-vm-derive --json --summary-only | coverio
+
+  .fmt
+    .desc Runs code formatter
+    .cmd cargo {{RUST_TOOLCHAIN}} fmt
+
+  .install-cosmwasm-check
+    .desc Installs currently developed cosmwasm-check tool
+    .cmd cargo {{RUST_TOOLCHAIN}} install --path ./packages/check --locked --force
+
+  .patch-comment
+    .desc Comments out the `[patch.crates-io]` section in contracts' Cargo.toml files
+    .cmd sedi -t ./devtools/patch-comment.diml
+
+  .patch-uncomment
+    .desc Uncomments the `[patch.crates-io]` section in contracts' Cargo.toml files
+    .cmd sedi -t ./devtools/patch-uncomment.diml
+
+  .test
+    .desc Runs all tests
+    .cmd cargo {{RUST_TOOLCHAIN}} test --workspace
+
+  .testn
+    .desc Runs all tests using nextest
+    .cmd cargo {{RUST_TOOLCHAIN}} nextest run --workspace
+
+  .test-cosmwasm-check
+    .desc Runs all tests for cosmwasm-check
+    .cmd cargo {{RUST_TOOLCHAIN}} test -p cosmwasm-check
+
+  .testn-cosmwasm-check
+    .desc Runs all tests for cosmwasm-check using nextest
+    .cmd cargo {{RUST_TOOLCHAIN}} nextest run -p cosmwasm-check
+
+  .test-cosmwasm-core
+    .desc Runs tests for cosmwasm-core
+    .cmd cargo {{RUST_TOOLCHAIN}} test -p cosmwasm-core
+
+  .update-schemas
+    .desc Updates schemas for all contracts
+    .cmd ./devtools/update-schemas.sh
