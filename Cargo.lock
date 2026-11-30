@@ -716,31 +716,25 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-check"
-version = "3.0.11"
+version = "3.0.12"
 dependencies = [
  "anyhow",
  "assert_cmd",
  "clap",
  "colored 2.2.0",
- "cosmwasm-std 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cosmwasm-vm 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
+ "cosmwasm-std",
+ "cosmwasm-vm",
  "predicates",
  "tempfile",
 ]
 
 [[package]]
 name = "cosmwasm-core"
-version = "3.0.11"
-
-[[package]]
-name = "cosmwasm-core"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c3dea9ae63d472e351b5bc7a7864c605fcd19bb09e0bab418f331bdaedcbf1d"
+version = "3.0.12"
 
 [[package]]
 name = "cosmwasm-crypto"
-version = "3.0.11"
+version = "3.0.12"
 dependencies = [
  "ark-bls12-381",
  "ark-ec",
@@ -748,7 +742,7 @@ dependencies = [
  "ark-serialize",
  "base64 0.22.1",
  "base64-serde",
- "cosmwasm-core 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
+ "cosmwasm-core",
  "criterion",
  "curve25519-dalek",
  "digest 0.10.7",
@@ -772,44 +766,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "cosmwasm-crypto"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a77428473c8a9347c1f1cfc15639cf90f7d3db2b4daf7765de5d5bf435d0e2b1"
-dependencies = [
- "ark-bls12-381",
- "ark-ec",
- "ark-ff",
- "ark-serialize",
- "cosmwasm-core 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "curve25519-dalek",
- "digest 0.10.7",
- "ecdsa",
- "ed25519-zebra",
- "k256",
- "num-bigint",
- "num-traits",
- "p256",
- "rand_core 0.6.4",
- "rayon",
- "sha2 0.10.9",
- "thiserror 1.0.69",
-]
-
-[[package]]
 name = "cosmwasm-derive"
-version = "3.0.11"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "cosmwasm-derive"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fa91dd296c2351997ce93aa2b60ffc67fed7b6c282c706a279615ec3a44d8be5"
+version = "3.0.12"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -818,11 +776,11 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema"
-version = "3.0.11"
+version = "3.0.12"
 dependencies = [
  "anyhow",
- "cosmwasm-schema-derive 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cw-schema 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
+ "cosmwasm-schema-derive",
+ "cw-schema",
  "insta",
  "schemars 0.8.22",
  "semver",
@@ -833,33 +791,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "cosmwasm-schema"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "53568e358f217126bea27fb265d86481f8d5a9e2019da2b0259c039eda4b6f4e"
-dependencies = [
- "cosmwasm-schema-derive 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cw-schema 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "schemars 0.8.22",
- "serde",
- "serde_json",
- "thiserror 1.0.69",
-]
-
-[[package]]
 name = "cosmwasm-schema-derive"
-version = "3.0.11"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "cosmwasm-schema-derive"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dbd49bb4e7ffd813ad5cafcfa0d6fe2cc394385004a3fb68fe223627a3c28e66"
+version = "3.0.12"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -868,18 +801,18 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-std"
-version = "3.0.11"
+version = "3.0.12"
 dependencies = [
  "base64 0.22.1",
  "bech32",
  "bnum",
  "chrono",
- "cosmwasm-core 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cosmwasm-crypto 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cosmwasm-derive 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cosmwasm-schema 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
+ "cosmwasm-core",
+ "cosmwasm-crypto",
+ "cosmwasm-derive",
+ "cosmwasm-schema",
  "crc32fast",
- "cw-schema 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
+ "cw-schema",
  "derive_more 2.0.1",
  "hex",
  "hex-literal",
@@ -896,43 +829,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "cosmwasm-std"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3914c2d7b8432e0f5fc9a4129d97ab3a0de3b0e15fa82ac6f8acfe0998d0310c"
-dependencies = [
- "base64 0.22.1",
- "bech32",
- "bnum",
- "cosmwasm-core 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cosmwasm-crypto 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cosmwasm-derive 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cw-schema 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "derive_more 2.0.1",
- "hex",
- "rand_core 0.6.4",
- "rmp-serde",
- "schemars 0.8.22",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "static_assertions",
- "thiserror 1.0.69",
-]
-
-[[package]]
 name = "cosmwasm-vm"
-version = "3.0.11"
+version = "3.0.12"
 dependencies = [
  "bech32",
  "blake2",
  "bytes",
  "clap",
  "clru",
- "cosmwasm-core 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cosmwasm-crypto 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cosmwasm-std 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cosmwasm-vm-derive 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
+ "cosmwasm-core",
+ "cosmwasm-crypto",
+ "cosmwasm-std",
+ "cosmwasm-vm-derive",
  "crc32fast",
  "criterion",
  "derive_more 1.0.0-beta.6",
@@ -960,49 +868,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "cosmwasm-vm"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "923713fd435bc64f61000e4d85ec9e43ff12d2119a555ced76a3c385300d9a18"
-dependencies = [
- "bech32",
- "blake2",
- "bytes",
- "clru",
- "cosmwasm-core 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cosmwasm-crypto 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cosmwasm-std 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cosmwasm-vm-derive 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "crc32fast",
- "derive_more 1.0.0-beta.6",
- "hex",
- "rand_core 0.6.4",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "strum 0.26.3",
- "thiserror 1.0.69",
- "tracing",
- "wasmer",
- "wasmer-middlewares",
- "wasmer-types",
-]
-
-[[package]]
 name = "cosmwasm-vm-derive"
-version = "3.0.11"
-dependencies = [
- "blake2",
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "cosmwasm-vm-derive"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9a5b71f66320bde033e26052bf83d83d9716b9cc33b3955d6afd9c0adb3c5b4e"
+version = "3.0.12"
 dependencies = [
  "blake2",
  "proc-macro2",
@@ -1200,9 +1067,9 @@ dependencies = [
 
 [[package]]
 name = "cw-schema"
-version = "3.0.11"
+version = "3.0.12"
 dependencies = [
- "cw-schema-derive 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
+ "cw-schema-derive",
  "indexmap",
  "insta",
  "pretty_assertions",
@@ -1215,37 +1082,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "cw-schema"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "183aaa1ab6f603ae08b2a2ebdaa830108cc7ba693dfd005e90c033d0ab704156"
-dependencies = [
- "cw-schema-derive 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "indexmap",
- "schemars 1.0.4",
- "serde",
- "serde_with",
- "siphasher",
- "typeid",
-]
-
-[[package]]
 name = "cw-schema-derive"
-version = "3.0.11"
-dependencies = [
- "heck",
- "itertools 0.13.0",
- "owo-colors",
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "cw-schema-derive"
-version = "3.0.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9e84acb8cfea5e96523dc3a5e8223affd6e5245f89477fd4a6ba82f0ef970479"
+version = "3.0.12"
 dependencies = [
  "heck",
  "itertools 0.13.0",
@@ -1818,8 +1656,8 @@ name = "go-gen"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "cosmwasm-schema 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
- "cosmwasm-std 3.0.11 (registry+https://github.com/rust-lang/crates.io-index)",
+ "cosmwasm-schema",
+ "cosmwasm-std",
  "heck",
  "indenter",
  "schemars 0.8.22",

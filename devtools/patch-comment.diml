@@ -1,0 +1,7 @@
+.file ./contracts/**/Cargo.toml
+
+.replacement
+  .pattern (.*)
+  .text # $1
+  .start-pattern \[patch.crates-io\]
+  .end-pattern ^$
