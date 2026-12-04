@@ -1,5 +1,5 @@
 .note These task definitions require TaskCommander.
-      Install it using .cargo
+      Install it using cargo:
       `cargo install task-commander`
 
 .vars
