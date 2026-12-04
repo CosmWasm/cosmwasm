@@ -28,6 +28,10 @@ check_contract() {
     msg "RUN LINTER +$2" "$contract"
     cargo +"$2" clippy --all-targets --tests --locked -- -D warnings
 
+    cd integration || exit 1
+    cargo update -p cosmwasm-vm || exit 1
+    cd .. || exit 1
+
     msg "RUN INTEGRATION TESTS +$3" "$contract"
     RUSTFLAGS="-A warnings" cargo +"$3" test \
                                   -p integration-"$package" \
