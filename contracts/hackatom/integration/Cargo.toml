@@ -21,7 +21,7 @@ thiserror = "1.0.26"
 [dev-dependencies]
 cosmwasm-vm = { version = "=2.3.7", default-features = false }
 
-[patch.crates-io]
-cosmwasm-std = { path = "../../../packages/std", version = "=2.3.7" }
-cosmwasm-schema = { path = "../../../packages/schema", version = "=2.3.7" }
-cosmwasm-vm = { path = "../../../packages/vm", version = "=2.3.7" }
+# [patch.crates-io]
+# cosmwasm-std = { path = "../../../packages/std", version = "=2.3.7" }
+# cosmwasm-schema = { path = "../../../packages/schema", version = "=2.3.7" }
+# cosmwasm-vm = { path = "../../../packages/vm", version = "=2.3.7" }

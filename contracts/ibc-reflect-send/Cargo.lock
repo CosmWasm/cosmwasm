@@ -201,10 +201,14 @@ checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
 [[package]]
 name = "cosmwasm-core"
 version = "2.3.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cb8160f948e83e676ea4632c6e17a8f512308605c066d5d874f700a96c2c26da"
 
 [[package]]
 name = "cosmwasm-crypto"
 version = "2.3.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "72448f312907630484ca4fe34fdc470b3fed69a1c509e096a8883ddde1936a33"
 dependencies = [
  "ark-bls12-381",
  "ark-ec",
@@ -227,6 +231,8 @@ dependencies = [
 [[package]]
 name = "cosmwasm-derive"
 version = "2.3.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6b0f85925c23bbddf958ba2f0a80c355b00cf5af884b714bccc20ee3bc5acb19"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -236,6 +242,8 @@ dependencies = [
 [[package]]
 name = "cosmwasm-schema"
 version = "2.3.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "42d86a6b1194a719663d9a798c3c99f7b8ff1d9b094bd38997c20143bf20fa84"
 dependencies = [
  "cosmwasm-schema-derive",
  "schemars",
@@ -247,6 +255,8 @@ dependencies = [
 [[package]]
 name = "cosmwasm-schema-derive"
 version = "2.3.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5913c49d8402cfeb9ac95e5b460dd1d1a7edf8b280bda22b150564f106ef0fb2"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -256,6 +266,8 @@ dependencies = [
 [[package]]
 name = "cosmwasm-std"
 version = "2.3.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7640f879d0476bbe811ca7ca2d41b0ae796af2b8e455e720d7fb3f5652cb9db3"
 dependencies = [
  "base64",
  "bech32",

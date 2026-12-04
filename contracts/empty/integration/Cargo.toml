@@ -18,7 +18,7 @@ schemars = "0.8.12"
 [dev-dependencies]
 cosmwasm-vm = { version = "=2.3.7", default-features = false, features = ["iterator"] }
 
-[patch.crates-io]
-cosmwasm-std = { path = "../../../packages/std", version = "=2.3.7" }
-cosmwasm-schema = { path = "../../../packages/schema", version = "=2.3.7" }
-cosmwasm-vm = { path = "../../../packages/vm", version = "=2.3.7" }
+# [patch.crates-io]
+# cosmwasm-std = { path = "../../../packages/std", version = "=2.3.7" }
+# cosmwasm-schema = { path = "../../../packages/schema", version = "=2.3.7" }
+# cosmwasm-vm = { path = "../../../packages/vm", version = "=2.3.7" }
