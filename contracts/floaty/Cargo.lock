@@ -215,10 +215,14 @@ checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
 [[package]]
 name = "cosmwasm-core"
 version = "3.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d4fb5db384835c3b43d8a714b8b301c9ddc4209b91e5de02019cc1edf6d8bd7d"
 
 [[package]]
 name = "cosmwasm-crypto"
 version = "3.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "98e230a228d1e2f5fba926a1981b53b3ccbbcc61dec90557b9f2ea2c11977a03"
 dependencies = [
  "ark-bls12-381",
  "ark-ec",
@@ -242,6 +246,8 @@ dependencies = [
 [[package]]
 name = "cosmwasm-derive"
 version = "3.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a5985a24e7dcebaa160dd035d21b83c9e71b69110516853b400da273a150704b"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -251,6 +257,8 @@ dependencies = [
 [[package]]
 name = "cosmwasm-schema"
 version = "3.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "28b80a375fd19b43171133694db54d3e83f6915f7af4b096578aafa40afe3e2b"
 dependencies = [
  "cosmwasm-schema-derive",
  "cw-schema",
@@ -263,6 +271,8 @@ dependencies = [
 [[package]]
 name = "cosmwasm-schema-derive"
 version = "3.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0256b03792df7e84bcfd625f1820f307356b5099a91bb79b6666d0eb4d272dca"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -272,6 +282,8 @@ dependencies = [
 [[package]]
 name = "cosmwasm-std"
 version = "3.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d07647262ad8c33be0bca4f26dbdcaf59a42c283c41fca01c26e2471e0859450"
 dependencies = [
  "base64",
  "bech32",
@@ -378,6 +390,8 @@ dependencies = [
 [[package]]
 name = "cw-schema"
 version = "3.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9b412796185f8748750cbca725422ffa0cc187f608b6732282e3c52c6df7f132"
 dependencies = [
  "cw-schema-derive",
  "indexmap",
@@ -391,6 +405,8 @@ dependencies = [
 [[package]]
 name = "cw-schema-derive"
 version = "3.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "01ef61d1174659fa42892adadddd6b6fc1ce861e312158d49012b93c596f1140"
 dependencies = [
  "heck",
  "itertools",
