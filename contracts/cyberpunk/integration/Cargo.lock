@@ -3074,9 +3074,9 @@ dependencies = [
 
 [[package]]
 name = "wasmer"
-version = "7.6.0-rc.1"
+version = "7.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f747aa02d48a66dde9c22f709afcf74ee44adc91082e11332fdd4560d6987dc7"
+checksum = "0ff554525461bd995f001c71853666d114b8d162b05c66e7b2a025922b714ab6"
 dependencies = [
  "bindgen",
  "bytes",
@@ -3109,9 +3109,9 @@ dependencies = [
 
 [[package]]
 name = "wasmer-compiler"
-version = "7.6.0-rc.1"
+version = "7.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f1c9ed3514cabe242055d94f6c28c9a6256c603088609dc5e378b14f7cb37b9"
+checksum = "e691a64a0cb6fc33868b34ec2f15036921322a9846dbceeae5bce16cad2c5b78"
 dependencies = [
  "addr2line 0.27.1",
  "backtrace",
@@ -3150,9 +3150,9 @@ dependencies = [
 
 [[package]]
 name = "wasmer-compiler-singlepass"
-version = "7.6.0-rc.1"
+version = "7.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "366280147c29faea37a98af2f2c459cdc3eed48f2b7b9dec6c80cad75df1815e"
+checksum = "ee174b5d50e46e210a6128912086bad9b56bf8d13b1b2c7722f0ca1cc4574577"
 dependencies = [
  "byteorder",
  "dynasm",
@@ -3172,9 +3172,9 @@ dependencies = [
 
 [[package]]
 name = "wasmer-derive"
-version = "7.6.0-rc.1"
+version = "7.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "98e9cd1815c2d5dbdcec685976bb3b02b4ccff02e2c2a6fc9b3e98a82f0b2dba"
+checksum = "8d14e1bb73046c2409277be9620a96da819bf92df17818c5612e10b70132adf8"
 dependencies = [
  "proc-macro-error2",
  "proc-macro2",
@@ -3184,9 +3184,9 @@ dependencies = [
 
 [[package]]
 name = "wasmer-middlewares"
-version = "7.6.0-rc.1"
+version = "7.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "82d334d3a29eac1596d45f9268c1399df60a87770f4069ef1938a9d2b1cf1f25"
+checksum = "63489b4af5121a15a76bb09e888a2dc9d2a5342d6af8a9385a363228c1a63673"
 dependencies = [
  "wasmer",
  "wasmer-types",
@@ -3195,9 +3195,9 @@ dependencies = [
 
 [[package]]
 name = "wasmer-types"
-version = "7.6.0-rc.1"
+version = "7.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1451842b843d2a18a09b9fa0e18435e2e08f196f89405d70771b8b4e074f4160"
+checksum = "80b2f3799da449159884dee057f22a7e05c520e7f5a7f9f5efbb6ee91906bb94"
 dependencies = [
  "bytecheck",
  "crc32fast",
@@ -3217,9 +3217,9 @@ dependencies = [
 
 [[package]]
 name = "wasmer-vm"
-version = "7.6.0-rc.1"
+version = "7.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3ff15f3141c4744e5578f4da9a5b9f6c14f052d8de48ac3ad9ec1fa160e95043"
+checksum = "f61e5bb1068e20d45f90926ee2a7780fd560093ee6faaf87f8de62fb45f410cf"
 dependencies = [
  "backtrace",
  "bytesize",

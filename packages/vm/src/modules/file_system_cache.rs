@@ -77,7 +77,7 @@ use super::CachedModule;
 ///   New version because of Wasmer 7.4.2 -> 7.5.0 upgrade.
 ///   Module compatibility between Wasmer versions is not guaranteed.
 /// - **v24**:<br>
-///   New version because of Wasmer 7.5.0 -> 7.6.0-rc.1 upgrade.
+///   New version because of Wasmer 7.5.0 -> 7.6.0 upgrade.
 ///   Module compatibility between Wasmer versions is not guaranteed.
 const MODULE_SERIALIZATION_VERSION: &str = "v24";
 
@@ -490,6 +490,6 @@ mod tests {
     #[test]
     fn module_version_static() {
         let version = raw_module_version_discriminator();
-        assert_eq!(version, "f529396a7d");
+        assert_eq!(version, "78c89d7169");
     }
 }
