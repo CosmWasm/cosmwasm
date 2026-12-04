@@ -77,7 +77,7 @@ use super::CachedModule;
 ///   New version because of Wasmer 7.4.2 -> 7.5.0 upgrade.
 ///   Module compatibility between Wasmer versions is not guaranteed.
 /// - **v24**:<br>
-///   New version because of Wasmer 7.5.0 -> 7.6.1-rc.1 upgrade.
+///   New version because of Wasmer 7.5.0 -> 7.6.0 upgrade.
 ///   Module compatibility between Wasmer versions is not guaranteed.
 const MODULE_SERIALIZATION_VERSION: &str = "v24";
 
