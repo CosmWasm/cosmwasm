@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog], and this project adheres to [Semantic
 
 (empty)
 
+## [2.2.12] - 2026-12-04
+
+- Wasmer upgrade to v7.6.0 for maintenance line v2.2.x ([#2722])
+
+[#2722]: https://github.com/CosmWasm/cosmwasm/pull/2722
+
 ## [2.2.11] - 2026-10-08
 
 - Wasmer upgrade to v7.5.0 for maintenance line v2.2.x ([#2711])
@@ -1235,7 +1241,8 @@ The CHANGELOG for versions before **1.0.0** was moved to
 [CHANGELOG-pre-1.0.0.md](./CHANGELOG-pre-1.0.0.md).
 
 
-[Unreleased]: https://github.com/CosmWasm/cosmwasm/compare/v2.2.11...HEAD
+[Unreleased]: https://github.com/CosmWasm/cosmwasm/compare/v2.2.12...HEAD
+[2.2.12]: https://github.com/CosmWasm/cosmwasm/compare/v2.2.11...v2.2.12
 [2.2.11]: https://github.com/CosmWasm/cosmwasm/compare/v2.2.10...v2.2.11
 [2.2.10]: https://github.com/CosmWasm/cosmwasm/compare/v2.2.9...v2.2.10
 [2.2.9]: https://github.com/CosmWasm/cosmwasm/compare/v2.2.8...v2.2.9

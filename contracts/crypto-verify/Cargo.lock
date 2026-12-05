@@ -242,15 +242,15 @@ checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
 
 [[package]]
 name = "cosmwasm-core"
-version = "2.2.11"
+version = "2.2.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a73843e7634cf3fa94bd000a2e5610a87d9bfe184fc5ae72bb1ebd19d72b3852"
+checksum = "dd1c2c6f9f9190336fb7b62a2c14ef3f30bedc1cb9ff52c51ccd214d82c4ecbd"
 
 [[package]]
 name = "cosmwasm-crypto"
-version = "2.2.11"
+version = "2.2.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0218fb131180d2034e3a4a4e0eba85db7afafa99ec16b3a07f13a37d3e08b29b"
+checksum = "cb41d5d86bc3ba733c3ab67b7db62d45d669e03fa64c4a86d6905f73c87f13d9"
 dependencies = [
  "ark-bls12-381",
  "ark-ec",
@@ -272,9 +272,9 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-derive"
-version = "2.2.11"
+version = "2.2.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ad47a196f230aaee8a67e20d88dcf317f6f3a511ed9de29678e8291f4e4c5787"
+checksum = "014b3f23f2ed554bb6a2f9874d04a4a1c250c130a6b1f95ce723bd05155ef739"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -283,9 +283,9 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema"
-version = "2.2.11"
+version = "2.2.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4c68a9aa34370fcfb488590dc1064e7f4aa74aef2ef6bfa4a97df31c9267dd54"
+checksum = "5f6a675ec44638b6d47ec772d9c131737c58402c527dc53ffd7fab5efb5b0aa7"
 dependencies = [
  "cosmwasm-schema-derive",
  "schemars",
@@ -296,9 +296,9 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-schema-derive"
-version = "2.2.11"
+version = "2.2.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "adbabcd4f5d110d9fb3a9279935d1dc2a6250e2530eea733c648eedb037c5a46"
+checksum = "c9cf922b52a73c911715f7268cc7eba7a3510636dd56ebf0d31a75f421e83a1b"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -307,9 +307,9 @@ dependencies = [
 
 [[package]]
 name = "cosmwasm-std"
-version = "2.2.11"
+version = "2.2.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4693e462147d647a1e01064dfe7581f60bf22757cd43f4a8e9cfb9964bfe5a95"
+checksum = "fc414b26ed5471ac346ee42b868934f7ee9673ca4749b657b331cf659e77b225"
 dependencies = [
  "base64",
  "bech32",
