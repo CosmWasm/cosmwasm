@@ -571,6 +571,12 @@ impl FromStr for Decimal {
         let mut atomics = whole.checked_mul(Self::DECIMAL_FRACTIONAL)?;
 
         if let Some(fractional_part) = parts_iter.next() {
+            // The integer parser below accepts a leading `+`, which would then be
+            // counted as a fractional digit and shift the value by one decimal place.
+            if fractional_part.starts_with('+') {
+                return Err(StdError::msg("Unexpected sign in fractional part")
+                    .with_kind(ErrorKind::Parsing));
+            }
             let fractional = fractional_part.parse::<Uint128>()?;
             let exp = Self::DECIMAL_PLACES
                 .checked_sub(fractional_part.len() as u32)
