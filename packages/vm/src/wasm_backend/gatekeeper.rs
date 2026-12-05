@@ -400,6 +400,15 @@ impl<'a, 'b> ProposalValidator<'a, 'b> {
     }
 
     #[inline]
+    fn acquire_release_atomics(
+        &'b mut self,
+        operator: Operator<'a>,
+    ) -> Result<(), MiddlewareError> {
+        let msg = format!("Acquire-release atomics operator detected: {operator:?}. This operator is not supported.");
+        Err(MiddlewareError::new(MIDDLEWARE_NAME, msg))
+    }
+
+    #[inline]
     fn unknown(&'b mut self, operator: Operator<'a>) -> Result<(), MiddlewareError> {
         let msg =
             format!("Unknown operator detected: {operator:?}. This operator is not supported.");

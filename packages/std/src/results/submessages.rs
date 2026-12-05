@@ -414,7 +414,7 @@ mod tests {
             }],
             events: vec![Event::new("wasm").add_attribute("foo", "bar")],
         });
-        println!("{}", &crate::to_json_string(&result).unwrap());
+        println!("{}", crate::to_json_string(&result).unwrap());
         assert_eq!(
             &to_json_vec(&result).unwrap(),
             br#"{"ok":{"events":[{"type":"wasm","attributes":[{"key":"foo","value":"bar"}]}],"data":"MTIzCg==","msg_responses":[{"type_url":"URL","value":"MTIzCg=="}]}}"#

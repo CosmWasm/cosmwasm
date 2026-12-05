@@ -481,7 +481,7 @@ where
 /// related to the contract's migration procedure.
 ///
 /// It is safe to call this method instead of [call_migrate_raw] even
-/// if a contract contains the migrate entrypoint without `migrate_info`.
+/// if a contract contains the `migrate` entrypoint without `migrate_info`.
 /// In such case this structure is omitted.
 pub fn call_migrate_with_info_raw<A, S, Q>(
     instance: &mut Instance<A, S, Q>,
@@ -1213,10 +1213,18 @@ mod tests {
             }
         }
         let hash = Digest::finalize(hasher);
+        #[cfg(target_os = "macos")]
+        assert_eq!(
+            hex::encode(hash.as_slice()),
+            "43a8c93b15af80cf1eed2aec7609d6ed804e7262da9fc94525927e632fbe3bea"
+        );
+        #[cfg(target_os = "linux")]
         assert_eq!(
             hex::encode(hash.as_slice()),
             "95f70fa6451176ab04a9594417a047a1e4d8e2ff809609b8f81099496bee2393"
         );
+        #[cfg(target_os = "windows")]
+        compile_error!("This test does not support Windows");
     }
 
     #[cfg(feature = "stargate")]
@@ -1275,7 +1283,7 @@ mod tests {
                 // We have to force this one to avoid the debug assertion against _
                 mock_wasmd_attr("_contract_address", account),
             ]);
-            // which creates a reflect account. here we get the callback
+            // which creates a `reflect` account. here we get the callback
             #[allow(deprecated)]
             let response = Reply {
                 id,
