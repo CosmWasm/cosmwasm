@@ -355,6 +355,9 @@ fn decimal_from_str_errors_for_broken_fractional_part() {
     assert!(Decimal::from_str("1. ").is_err());
     assert!(Decimal::from_str("1.e").is_err());
     assert!(Decimal::from_str("1.2e3").is_err());
+    assert!(Decimal::from_str("1.-2").is_err());
+    assert!(Decimal::from_str("1.+2").is_err());
+    assert!(Decimal::from_str("1.+").is_err());
 }
 
 #[test]
