@@ -4,7 +4,12 @@ The format is based on [Keep a Changelog], and this project adheres to [Semantic
 
 ## [Unreleased]
 
-(empty)
+### Fixed
+
+- Added a deterministic limit for the call stack of contracts, so that the depth of nested calls no longer depends on
+  the CPU architecture. This is a consensus breaking change ([CosmWasm/wasmvm#744])
+
+[CosmWasm/wasmvm#744]: https://github.com/CosmWasm/wasmvm/issues/744
 
 ## [3.0.8] - 2026-05-21
 

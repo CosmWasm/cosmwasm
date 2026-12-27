@@ -69,7 +69,9 @@ use super::CachedModule;
 ///   Module compatibility between Wasmer versions is not guaranteed.
 /// - **v21**:<br>
 ///   New version because of additional gas charging for function locals.
-const MODULE_SERIALIZATION_VERSION: &str = "v21";
+/// - **v22**:<br>
+///   New version because of the deterministic limit for the call stack.
+const MODULE_SERIALIZATION_VERSION: &str = "v22";
 
 /// Function that actually does the heavy lifting of creating the module version discriminator.
 ///
@@ -479,6 +481,6 @@ mod tests {
     #[test]
     fn module_version_static() {
         let version = raw_module_version_discriminator();
-        assert_eq!(version, "db9eb9f9ba");
+        assert_eq!(version, "8ecbf1868c");
     }
 }
