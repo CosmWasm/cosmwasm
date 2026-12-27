@@ -314,14 +314,22 @@ mod tests {
 
     /// Returns the gas used, or the error's message.
     fn run(module: &Module, engine: &Engine, depth: u32) -> Result<i64, String> {
+        let (result, gas_used) = run_with_gas(module, engine, depth);
+        result.map(|()| gas_used)
+    }
+
+    /// Returns the result, or the error's message, and the gas used in both cases.
+    fn run_with_gas(module: &Module, engine: &Engine, depth: u32) -> (Result<(), String>, i64) {
         let mut store = Store::new(engine.clone());
         let instance = Instance::new(&mut store, module, &imports! {}).unwrap();
         let gas_left = instance.exports.get_global(GAS_LEFT).unwrap().clone();
         gas_left.set(&mut store, Value::I64(GAS)).unwrap();
         let run = instance.exports.get_function("run").unwrap().clone();
-        run.call(&mut store, &[Value::I32(depth as i32)])
-            .map_err(|err| err.message())?;
-        Ok(GAS - gas_left.get(&mut store).unwrap_i64())
+        let result = run
+            .call(&mut store, &[Value::I32(depth as i32)])
+            .map(|_| ())
+            .map_err(|err| err.message());
+        (result, GAS - gas_left.get(&mut store).unwrap_i64())
     }
 
     /// Returns the largest depth that works, and the error one deeper.
@@ -481,6 +489,26 @@ mod tests {
             if shape.locals < 30 {
                 let used = run(&module, &engine, 10).unwrap();
                 assert_eq!(used, run(&plain, &plain_engine, 10).unwrap(), "{shape:?}");
+            }
+        }
+    }
+
+    /// A call that reaches the limit has the same cost on every architecture, and however much deeper it would go.
+    #[test]
+    fn gas_at_the_limit_only_depends_on_wasm() {
+        for (shape, expected) in [
+            (shape("i32", 0, 0, 0), 6_540_625),
+            (shape("i64", 1, 0, 0), 6_566_845),
+            (shape("i32", 7, 3, 5), 4_344_470),
+            (shape("i64", 100, 100, 0), 2_875_460),
+            (indirect(shape("i64", 12, 5, 3)), 3_801_210),
+        ] {
+            let (module, engine) = compile_module(&shape.wasm(), None).unwrap();
+            let (depth, _) = deepest(&module, &engine);
+            for depth in [depth + 1, depth + 2, 100_000] {
+                let (result, gas_used) = run_with_gas(&module, &engine, depth);
+                assert_eq!(result.unwrap_err(), "unreachable", "{shape:?}");
+                assert_eq!(gas_used, expected, "{shape:?} at depth {depth}");
             }
         }
     }
