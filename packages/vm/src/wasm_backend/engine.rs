@@ -1,5 +1,6 @@
 use super::Gatekeeper;
 use super::LimitingTunables;
+use super::StackLimiter;
 use super::{is_accounting, Metering};
 use crate::parsed_wasm::ParsedWasm;
 use crate::size::Size;
@@ -69,16 +70,25 @@ pub fn make_runtime_engine(memory_limit: Option<Size>) -> Engine {
 /// Use this when compiling Wasm to a module.
 pub fn make_compiling_engine(
     memory_limit: Option<Size>,
-    parsed_wasm: Option<ParsedWasm>,
+    mut parsed_wasm: Option<ParsedWasm>,
 ) -> Engine {
     let gas_limit = 0;
     let deterministic = Arc::new(Gatekeeper::default());
+    let stack_limiter = parsed_wasm.as_mut().map(|parsed_wasm| {
+        // This finds out how much of the stack each function needs. If the module is invalid, it doesn't compile anyway.
+        let _ = parsed_wasm.validate_funcs();
+        Arc::new(StackLimiter::new(parsed_wasm))
+    });
     let metering = Arc::new(Metering::new(gas_limit, cost, parsed_wasm));
 
     let mut compiler = make_compiler_config();
     compiler.canonicalize_nans(true);
     compiler.push_middleware(deterministic);
     compiler.push_middleware(metering);
+    // This comes after the metering, so that the code that it adds costs no gas.
+    if let Some(stack_limiter) = stack_limiter {
+        compiler.push_middleware(stack_limiter);
+    }
     let mut engine: Engine = compiler.into();
     if let Some(limit) = memory_limit {
         let base = BaseTunables::for_target(&Target::default());
