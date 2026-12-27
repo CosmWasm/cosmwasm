@@ -1,8 +1,8 @@
 use std::{fmt, mem, str};
 
 use wasmer::wasmparser::{
-    BinaryReaderError, CompositeInnerType, Export, FuncToValidate, FunctionBody, Import,
-    MemoryType, Parser, Payload, TableType, ValidPayload, Validator, ValidatorResources,
+    BinaryReaderError, CompositeInnerType, Export, FuncToValidate, FuncValidator, FunctionBody,
+    Import, MemoryType, Parser, Payload, TableType, ValidPayload, Validator, ValidatorResources,
     WasmFeatures,
 };
 
@@ -45,6 +45,34 @@ impl<'a> FunctionValidator<'a> {
     }
 }
 
+/// The Wasm features that a contract may use.
+const FEATURES: WasmFeatures = WasmFeatures::MUTABLE_GLOBAL
+    .union(WasmFeatures::SATURATING_FLOAT_TO_INT)
+    .union(WasmFeatures::SIGN_EXTENSION)
+    .union(WasmFeatures::MULTI_VALUE)
+    .union(WasmFeatures::FLOATS)
+    .union(WasmFeatures::REFERENCE_TYPES);
+
+/// Validates a function's body, and returns the largest height of its operand stack.
+///
+/// This does the same as [`FuncValidator::validate`], which doesn't tell the height.
+fn validate_func(
+    validator: &mut FuncValidator<ValidatorResources>,
+    body: &FunctionBody,
+) -> Result<usize, BinaryReaderError> {
+    let mut max_operands = 0;
+    let mut reader = body.get_binary_reader();
+    validator.read_locals(&mut reader)?;
+    reader.set_features(FEATURES);
+    while !reader.eof() {
+        let offset = reader.original_position();
+        reader.visit_operator(&mut validator.visitor(offset))??;
+        max_operands = max_operands.max(validator.operand_stack_height() as usize);
+    }
+    validator.finish(reader.original_position())?;
+    Ok(max_operands)
+}
+
 /// A parsed and validated wasm module.
 /// It keeps track of the parts that are important for our static analysis and compatibility checks.
 #[derive(Debug)]
@@ -65,6 +93,10 @@ pub struct ParsedWasm<'a> {
     pub max_func_results: usize,
     /// How many function parameters are used in the module
     pub total_func_params: usize,
+    /// How many parameters the function has. Imported functions are not included.
+    pub func_params: Vec<usize>,
+    /// The largest height of the function's operand stack. This is empty until [`ParsedWasm::validate_funcs`] succeeded.
+    pub func_max_operands: Vec<usize>,
     /// How many locals the function has; the index is the function id.
     pub func_locals: Vec<usize>,
     /// How many locals the function with the most locals has.
@@ -79,14 +111,7 @@ pub struct ParsedWasm<'a> {
 
 impl<'a> ParsedWasm<'a> {
     pub fn parse(wasm: &'a [u8]) -> VmResult<Self> {
-        let features = WasmFeatures::MUTABLE_GLOBAL
-            | WasmFeatures::SATURATING_FLOAT_TO_INT
-            | WasmFeatures::SIGN_EXTENSION
-            | WasmFeatures::MULTI_VALUE
-            | WasmFeatures::FLOATS
-            | WasmFeatures::REFERENCE_TYPES;
-
-        let mut validator = Validator::new_with_features(features);
+        let mut validator = Validator::new_with_features(FEATURES);
 
         let mut this = Self {
             version: 0,
@@ -100,6 +125,8 @@ impl<'a> ParsedWasm<'a> {
             max_func_params: 0,
             max_func_results: 0,
             total_func_params: 0,
+            func_params: vec![],
+            func_max_operands: vec![],
             func_locals: vec![],
             max_func_locals: 0,
             total_func_locals: 0,
@@ -162,13 +189,14 @@ impl<'a> ParsedWasm<'a> {
 
                     for a in section {
                         let type_index = a? as usize;
-                        this.total_func_params +=
-                            this.type_params.get(type_index).ok_or_else(|| {
-                                // this will also be thrown if the wasm section order is invalid
-                                VmError::static_validation_err(
-                                    "Wasm bytecode error: function uses unknown type index",
-                                )
-                            })?
+                        let params = *this.type_params.get(type_index).ok_or_else(|| {
+                            // this will also be thrown if the wasm section order is invalid
+                            VmError::static_validation_err(
+                                "Wasm bytecode error: function uses unknown type index",
+                            )
+                        })?;
+                        this.func_params.push(params);
+                        this.total_func_params += params;
                     }
                 }
                 Payload::Version { num, .. } => this.version = num,
@@ -212,17 +240,21 @@ impl<'a> ParsedWasm<'a> {
         match self.func_validator {
             FunctionValidator::Pending(OpaqueDebug(ref mut funcs)) => {
                 let result = (|| {
+                    let mut max_operands = Vec::with_capacity(funcs.len());
                     let mut allocations = <_>::default();
                     for (func, body) in mem::take(funcs) {
                         let mut validator = func.into_validator(allocations);
-                        validator.validate(&body)?;
+                        max_operands.push(validate_func(&mut validator, &body)?);
                         allocations = validator.into_allocations();
                     }
-                    Ok(())
+                    Ok(max_operands)
                 })();
 
                 self.func_validator = match result {
-                    Ok(()) => FunctionValidator::Success,
+                    Ok(max_operands) => {
+                        self.func_max_operands = max_operands;
+                        FunctionValidator::Success
+                    }
                     Err(err) => FunctionValidator::Error(err),
                 };
 
@@ -294,5 +326,22 @@ mod test {
         let module = ParsedWasm::parse(&wasm).unwrap();
         assert_eq!(module.max_func_params, 3);
         assert_eq!(module.max_func_results, 2);
+        assert_eq!(module.func_params, [1, 3]);
+    }
+
+    #[test]
+    fn validate_funcs_finds_max_operands() {
+        let wasm = wat::parse_str(
+            r#"(module
+            (func)
+            (func (result i32) i32.const 1 i32.const 2 i32.add)
+            (func (param i32) local.get 0 (if (then i64.const 1 i64.const 2 i64.const 3 drop drop drop)))
+        )"#,
+        )
+        .unwrap();
+        let mut module = ParsedWasm::parse(&wasm).unwrap();
+        assert!(module.func_max_operands.is_empty());
+        module.validate_funcs().unwrap();
+        assert_eq!(module.func_max_operands, [0, 2, 3]);
     }
 }

@@ -12,6 +12,7 @@ use wasmer_middlewares::metering::{get_remaining_points, set_remaining_points, M
 
 use crate::backend::{BackendApi, GasInfo, Querier, Storage};
 use crate::errors::{VmError, VmResult};
+use crate::wasm_backend::{get_remaining_stack, set_remaining_stack};
 
 /// Keep this as low as necessary to avoid deepy nested errors like this:
 ///
@@ -318,9 +319,15 @@ impl<A: BackendApi, S: Storage, Q: Querier> Environment<A, S, Q> {
         if args.len() != function_arity {
             return Err(VmError::function_arity_mismatch(function_arity));
         };
+        let remaining_stack =
+            self.with_wasmer_instance(|instance| Ok(get_remaining_stack(store, instance)))?;
         self.increment_call_depth()?;
         let res = func.call(store, args).map_err(|runtime_err| -> VmError {
             self.with_wasmer_instance::<_, Never>(|instance| {
+                // The functions that were open are gone.
+                if let Some(remaining) = remaining_stack.clone() {
+                    set_remaining_stack(store, instance, remaining);
+                }
                 let err: VmError = match get_remaining_points(store, instance) {
                     MeteringPoints::Remaining(_) => VmError::from(runtime_err),
                     MeteringPoints::Exhausted => VmError::gas_depletion(),
