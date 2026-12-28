@@ -45,6 +45,10 @@ pub struct GasConfig {
     pub ed25519_batch_verify_cost: LinearGasCost,
     /// ed25519 batch signature verification cost (single public key)
     pub ed25519_batch_verify_one_pubkey_cost: LinearGasCost,
+    /// Cost per byte for hashing the message again when one message is shared by multiple signatures
+    /// of an ed25519 batch. The signatures' own cost and the cost for reading the message
+    /// only cover the first time.
+    pub ed25519_batch_verify_shared_message_cost_per_byte: u64,
     /// bls12-381 aggregate cost (g1)
     pub bls12_381_aggregate_g1_cost: LinearGasCost,
     /// bls12-381 aggregate cost (g2)
@@ -92,6 +96,8 @@ impl Default for GasConfig {
                 base: 36 * GAS_PER_US,
                 per_item: 10 * GAS_PER_US,
             },
+            // ~2 ns per byte (SHA-512)
+            ed25519_batch_verify_shared_message_cost_per_byte: 2 * GAS_PER_US / 1000,
             // just assume the production machines have more than 4 cores, so we can half that
             bls12_381_aggregate_g1_cost: LinearGasCost {
                 base: 136 * GAS_PER_US / 2,

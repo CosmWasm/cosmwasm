@@ -4,7 +4,10 @@ The format is based on [Keep a Changelog], and this project adheres to [Semantic
 
 ## [Unreleased]
 
-(empty)
+### Fixed
+
+- `ed25519_batch_verify` limits the length of each message to 128 KiB, like `ed25519_verify`, and charges gas for hashing
+  a message that is shared by multiple signatures. This is a consensus breaking change
 
 ## [3.0.8] - 2026-05-21
 
