@@ -778,13 +778,36 @@ pub fn do_ed25519_batch_verify<
     let signatures = decode_sections(&signatures)?;
     let public_keys = decode_sections(&public_keys)?;
 
+    // The limit of the region is for all messages together, so check each one as well.
+    if let Some(message) = messages
+        .iter()
+        .find(|message| message.len() > MAX_LENGTH_ED25519_MESSAGE)
+    {
+        return Err(CommunicationError::region_length_too_big(
+            message.len(),
+            MAX_LENGTH_ED25519_MESSAGE,
+        )
+        .into());
+    }
+
     let gas_cost = if public_keys.len() == 1 {
         &data.gas_config.ed25519_batch_verify_one_pubkey_cost
     } else {
         &data.gas_config.ed25519_batch_verify_cost
     };
-    let gas_info = GasInfo::with_cost(gas_cost.total_cost(signatures.len() as u64)?);
-    process_gas_info(data, &mut store, gas_info)?;
+    let mut gas_cost = gas_cost.total_cost(signatures.len() as u64)?;
+    if let [message] = messages[..] {
+        // A single message is shared by all signatures, and hashed once for each of them.
+        let hashed_again =
+            (message.len() as u64).saturating_mul((signatures.len() as u64).saturating_sub(1));
+        gas_cost = gas_cost.saturating_add(
+            hashed_again.saturating_mul(
+                data.gas_config
+                    .ed25519_batch_verify_shared_message_cost_per_byte,
+            ),
+        );
+    }
+    process_gas_info(data, &mut store, GasInfo::with_cost(gas_cost))?;
 
     let result = ed25519_batch_verify(&mut OsRng, &messages, &signatures, &public_keys);
     let code = match result {
@@ -1019,6 +1042,7 @@ mod tests {
     use std::ptr::NonNull;
     use wasmer::{imports, Function, FunctionEnv, Instance as WasmerInstance, Store};
 
+    use crate::environment::GasConfig;
     use crate::size::Size;
     use crate::testing::{MockApi, MockQuerier, MockStorage};
     use crate::wasm_backend::compile_module;
@@ -2600,6 +2624,124 @@ mod tests {
             do_ed25519_verify(fe_mut, msg_ptr, sig_ptr, pubkey_ptr).unwrap(),
             1 // verification failure
         )
+    }
+
+    /// Calls `ed25519_batch_verify` and returns the result and the gas used by it.
+    fn batch_verify(
+        messages: &[Vec<u8>],
+        signatures: &[Vec<u8>],
+        public_keys: &[Vec<u8>],
+    ) -> (VmResult<u32>, u64) {
+        let api = MockApi::default();
+        let (fe, mut store, _instance) = make_instance(api);
+        let mut fe_mut = fe.into_mut(&mut store);
+
+        let [messages_ptr, signatures_ptr, public_keys_ptr] = [messages, signatures, public_keys]
+            .map(|sections| write_data(&mut fe_mut, &encode_sections(sections).unwrap()));
+
+        let (data, mut store) = fe_mut.data_and_store_mut();
+        let before = data.get_gas_left(&mut store);
+        let result = do_ed25519_batch_verify(
+            fe_mut.as_mut(),
+            messages_ptr,
+            signatures_ptr,
+            public_keys_ptr,
+        );
+        let (data, mut store) = fe_mut.data_and_store_mut();
+        (result, before - data.get_gas_left(&mut store))
+    }
+
+    #[test]
+    fn do_ed25519_batch_verify_works() {
+        let msg = hex::decode(EDDSA_MSG_HEX).unwrap();
+        let sig = hex::decode(EDDSA_SIG_HEX).unwrap();
+        let pubkey = hex::decode(EDDSA_PUBKEY_HEX).unwrap();
+
+        for count in [1, 3] {
+            let signatures = vec![sig.clone(); count];
+            let public_keys = vec![pubkey.clone(); count];
+            for messages in [vec![msg.clone()], vec![msg.clone(); count]] {
+                let (result, _) = batch_verify(&messages, &signatures, &public_keys);
+                assert_eq!(result.unwrap(), 0);
+            }
+        }
+    }
+
+    #[test]
+    fn do_ed25519_batch_verify_limits_each_message() {
+        let sig = hex::decode(EDDSA_SIG_HEX).unwrap();
+        let pubkey = hex::decode(EDDSA_PUBKEY_HEX).unwrap();
+        let signatures = vec![sig; 2];
+        let public_keys = vec![pubkey; 2];
+
+        // at the limit
+        let long = vec![0u8; MAX_LENGTH_ED25519_MESSAGE];
+        let (result, _) = batch_verify(&[long.clone()], &signatures, &public_keys);
+        assert_eq!(result.unwrap(), 1);
+
+        // above the limit
+        let too_long = vec![0u8; MAX_LENGTH_ED25519_MESSAGE + 1];
+        for messages in [
+            vec![too_long.clone()],
+            vec![too_long.clone(), vec![]],
+            vec![vec![], too_long.clone()],
+        ] {
+            let (result, _) = batch_verify(&messages, &signatures, &public_keys);
+            match result.unwrap_err() {
+                VmError::CommunicationErr {
+                    source:
+                        CommunicationError::RegionLengthTooBig {
+                            length, max_length, ..
+                        },
+                    ..
+                } => {
+                    assert_eq!(length, MAX_LENGTH_ED25519_MESSAGE + 1);
+                    assert_eq!(max_length, MAX_LENGTH_ED25519_MESSAGE);
+                }
+                e => panic!("Unexpected error: {e:?}"),
+            }
+        }
+    }
+
+    #[test]
+    fn do_ed25519_batch_verify_charges_for_shared_message() {
+        const LEN: usize = 1000;
+        let config = GasConfig::default();
+        let sig = hex::decode(EDDSA_SIG_HEX).unwrap();
+        let pubkey = hex::decode(EDDSA_PUBKEY_HEX).unwrap();
+        let read =
+            |sections: usize, len: usize| config.read_region_cost(sections * (len + 4)).unwrap();
+
+        for count in [1usize, 2, 10] {
+            let signatures = vec![sig.clone(); count];
+            let public_keys = vec![pubkey.clone(); count];
+            let verify_cost = if count == 1 {
+                &config.ed25519_batch_verify_one_pubkey_cost
+            } else {
+                &config.ed25519_batch_verify_cost
+            };
+            let common = config.host_call_cost
+                + read(count, 64)
+                + read(count, 32)
+                + verify_cost.total_cost(count as u64).unwrap();
+
+            // One message for all signatures
+            let (result, used) = batch_verify(&[vec![0u8; LEN]], &signatures, &public_keys);
+            assert_eq!(result.unwrap(), 1);
+            let hashed_again = (LEN * (count - 1)) as u64;
+            assert_eq!(
+                used,
+                common
+                    + read(1, LEN)
+                    + hashed_again * config.ed25519_batch_verify_shared_message_cost_per_byte
+            );
+
+            // One message for each signature: nothing is hashed twice
+            let (result, used) =
+                batch_verify(&vec![vec![0u8; LEN]; count], &signatures, &public_keys);
+            assert_eq!(result.unwrap(), 1);
+            assert_eq!(used, common + read(count, LEN));
+        }
     }
 
     #[test]
